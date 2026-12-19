@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Mac 快捷键 · 中文速查卡</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f2f5fa;--card:#fff;--active:#eaf1ff;--ink:#17223a;--accent:#244ebe;--edge:#dee5ef;--muted:#52617a;--key:#f7f8fb;margin:0;color:var(--ink);background:var(--paper);font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:770px;padding:22px;margin:auto}header,aside,button,.keys,footer{display:flex;align-items:center;gap:8px}header,footer{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:23px}h1 b{display:inline-grid;place-items:center;color:white;margin-right:10px;width:38px;height:38px;border-radius:10px;background:linear-gradient(130deg,#5798ff,#3d41c4)}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;justify-content:center;min-height:38px;padding:0 8px;border-radius:8px}
+#mode{border-radius:20px;padding:0 16px;color:var(--accent);background:var(--active);font-size:14px}
+aside{justify-content:space-between;padding:16px 18px;border-radius:17px;margin:16px 0;background:linear-gradient(120deg,#2458c4,#5146cd);color:white;min-height:100px;gap:16px}
+h2{font-size:17px}p{font-size:14px;line-height:1.5;margin-top:6px}small{font-size:13px;border-radius:7px;padding:4px 8px;display:inline-block;background:#ffffff29;margin-right:10px}#next,#show{white-space:nowrap;background:#ffffff29;font-size:13px}
+.keys{gap:4px;flex-shrink:0}kbd{font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;min-width:27px;padding:3px 6px;background:var(--key);border:1px solid var(--edge);box-shadow:0 1px 0 var(--edge);border-radius:6px}
+aside kbd{color:#2644a0;background:white;border:0;box-shadow:0 3px 0 #bacdf5;font-size:20px;padding:7px 10px;min-width:38px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}section{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:10px}section h2{margin:6px 9px 10px}section h2 span{color:var(--accent);margin-right:9px;font-size:14px}section button{width:100%;justify-content:space-between;font-weight:450}
+section button:hover{background:var(--paper)}.selected{background:var(--active);color:var(--accent);font-weight:600}
+footer{font-size:13px;color:var(--muted);margin-top:15px;flex-wrap:wrap}button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media(prefers-color-scheme:dark){body{--paper:#171920;--card:#24262e;--active:#2a4060;--ink:#f3f6ff;--accent:#accaff;--edge:#394151;--muted:#b3bed2;--key:#383e49}}
+@media(max-width:690px){main{padding:13px}#grid{grid-template-columns:1fr}aside{flex-wrap:wrap;gap:10px;margin:12px 0}aside>div:first-child{width:100%}section button{min-height:40px}}
+</style>
+<main>
+<header><h1><b>⌘</b>Mac 快捷键</h1><button id="mode">自测</button></header>
+<aside><div aria-live="polite"><h2><small id="tag"></small><span id="what"></span></h2><p id="tip"></p></div><div id="caps" class="keys"></div><button id="next">换一个</button></aside>
+<div id="grid"></div>
+<footer><span>⌘ Command　⌃ Control　⌥ Option　⇧ Shift</span><span id="count"></span></footer>
+</main>
+<script>
+'use strict';
+const groups=[["应用与系统", [["search", "搜索应用和文件", ["⌘", "空格"], "输入应用名或文件名，按回车打开。也可以输入算式直接算。"], ["language", "切换输入法", ["⌃", "空格"], "切回上次用的输入法。按住 Control 连按空格可挑选其他输入法。"], ["switch", "切换应用", ["⌘", "Tab"], "切回上一个应用。按住 Command 连按 Tab，选到想用的再松手。"], ["windows", "切换同一应用的窗口", ["⌘", "`"], "比如在两个访达窗口之间切换。重音符键在数字 1 左边、Tab 上方。"], ["lock", "锁定屏幕", ["⌃", "⌘", "Q"], "离开座位前按一下，回来解锁后可以接着工作。"]]], ["文字编辑", [["select", "全选", ["⌘", "A"], "先点进输入框再全选，就能一次替换框里的全部文字。"], ["copy", "复制", ["⌘", "C"], "选中文字再复制。访达里的文件也可以这样复制。"], ["paste", "粘贴", ["⌘", "V"], "把光标放到要插入的位置，再粘贴文字、链接或截图。"], ["undo", "撤销上一步", ["⌘", "Z"], "误删文字就按一下。撤销多了，多数应用里加按 Shift 就能重做。"], ["find", "查找文字", ["⌘", "F"], "在长文档或网页里输入关键词，按回车跳到下一处。"]]], ["浏览网页", [["address", "选中地址栏", ["⌘", "L"], "直接输入关键词搜索，或再按 ⌘ C 复制当前网址。"], ["newtab", "新建标签页", ["⌘", "T"], "开一个空白标签页，直接输入要搜的内容，原来的页面还在。"], ["nexttab", "切到下个标签页", ["⌃", "Tab"], "按住 Control 连按 Tab 依次切换。加按 Shift 就能往回切。"], ["close", "关闭当前标签页", ["⌘", "W"], "只关当前页。其他应用里通常是关窗口，退出整个应用用 ⌘ Q。"], ["recover", "恢复刚关的标签页", ["⇧", "⌘", "T"], "在 Safari 或 Chrome 里按一次，就能找回刚关的网页。"]]], ["文件与截屏", [["preview", "快速预览文件", ["空格"], "在访达里选中图片或 PDF，按空格预览，再按一次收起。"], ["folder", "新建文件夹", ["⇧", "⌘", "N"], "在访达或桌面新建文件夹，直接输入名称，按回车确认。"], ["move", "移动已复制的文件", ["⌥", "⌘", "V"], "访达里先按 ⌘ C，再到目标文件夹按这组键移动文件。"], ["capture", "选区截屏", ["⇧", "⌘", "4"], "拖动框选。按住 Control 再框选，截完就能用 ⌘ V 粘贴。"], ["record", "打开截屏与录屏工具", ["⇧", "⌘", "5"], "可录制全屏或选定区域。结束时点菜单栏的停止按钮。"]]]],order=["search", "recover", "preview", "switch", "capture", "address", "windows", "move", "find", "language", "lock", "nexttab", "folder", "undo", "record", "newtab", "close", "select", "copy", "paste"];
+const $=id=>document.getElementById(id);
+const lookup=new Map(),buttons=new Map(),seen=new Set();
+const t=new Date(),daily=order[(Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)+719163+15)%order.length];
+let selected=daily,quiz=false;
+function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+function keys(values){return values.map(v=>el('kbd',v))}
+function choose(id){selected=id;if(quiz)seen.add(id);draw()}
+groups.forEach(([name,items],i)=>{
+ const section=el('section',''),h=el('h2',name);h.prepend(el('span','0'+(i+1)));section.append(h);
+ for(const [id,label,combo,tip] of items){lookup.set(id,{label,combo,tip});const btn=el('button','');btn.append(el('span',label),el('span','','keys'));btn.onclick=()=>choose(id);buttons.set(id,btn);section.append(btn)}
+ $('grid').append(section)
+});
+function draw(){
+ const {label,combo,tip}=lookup.get(selected),hidden=quiz&&!seen.has(selected);
+ $('mode').textContent=quiz?'退出自测':'自测';
+ $('what').textContent=label;
+ $('tag').textContent=quiz?(hidden?'想一想':'答案'):(selected===daily?'今日一练':'用法');
+ $('tip').textContent=hidden?'先回忆一下要按哪些键，再点「看答案」核对。':tip;
+ $('next').textContent=!quiz?'换一个':seen.size===order.length?'再练一轮':'下一题';
+ if(hidden){const reveal=el('button','看答案');reveal.id='show';reveal.onclick=()=>{choose(selected);$('next').focus()};$('caps').replaceChildren(reveal)}
+ else $('caps').replaceChildren(...keys(combo));
+ for(const [id,b] of buttons){const skip=quiz&&!seen.has(id);b.classList.toggle('selected',id===selected);b.lastChild.replaceChildren(...(skip?[el('span',id===selected?'看答案':'···')]:keys(lookup.get(id).combo)))}
+ $('count').textContent=quiz?'已揭晓 '+seen.size+' / '+order.length:'点任意一行看用法';
+}
+$('mode').onclick=()=>{quiz=!quiz;seen.clear();draw()};
+$('next').onclick=()=>{if(seen.size===order.length)seen.clear();let i=order.indexOf(selected);do{i=(i+1)%order.length}while(quiz&&seen.has(order[i]));selected=order[i];draw()};
+draw();
+</script></html>
