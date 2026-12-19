@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac 快捷键"
+  short_description: "在 Mac 上打开或安装含 20 组中文快捷键和自测功能的速查卡"
+  default_prompt: "用 $mac-keys-zh 在我的 Mac 上安装并打开中文快捷键速查卡。"
